@@ -12,7 +12,7 @@ The initial distribution is `headless-spreadsheets`, imported as
 `headless_spreadsheets`, requiring Python 3.14+. It uses the existing uv build
 scaffold, the Python standard library and **zero runtime dependencies**. No custom
 C/Rust extensions, external services or cloud credentials are required. The source
-repository is public at `wispsy/headless_spreadsheets`, under the MIT
+repository is public at `wispsy/headless-spreadsheets`, under the MIT
 license. PyPI publication is explicitly selected for v0.1.0, using
 `.github/workflows/release.yaml` and the GitHub environment `pypi`.
 
