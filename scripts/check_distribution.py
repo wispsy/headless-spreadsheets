@@ -78,7 +78,7 @@ def check_wheel(path, version, project):
 def check_source(path, version, project, work):
     prefix = f"{PACKAGE}-{version}"
     expected = {f"{prefix}/src/{PACKAGE}/{name}" for name in MODULES} | {
-        f"{prefix}/{name}" for name in ("pyproject.toml", "pyproject.toml.orig", "README.md", "LICENSE", "PKG-INFO")
+        f"{prefix}/{name}" for name in ("pyproject.toml", "README.md", "LICENSE", "PKG-INFO")
     }
     with tarfile.open(path) as archive:
         entries = archive.getmembers()
@@ -91,9 +91,8 @@ def check_source(path, version, project, work):
             assert archive.extractfile(f"{prefix}/src/{PACKAGE}/{name}").read() == (ROOT / "src" / PACKAGE / name).read_bytes(), name
         for name in ("README.md", "LICENSE"):
             assert archive.extractfile(f"{prefix}/{name}").read() == (ROOT / name).read_bytes()
-        for name in ("pyproject.toml", "pyproject.toml.orig"):
-            parsed = tomllib.loads(archive.extractfile(f"{prefix}/{name}").read().decode())
-            assert parsed == tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        parsed = tomllib.loads(archive.extractfile(f"{prefix}/pyproject.toml").read().decode())
+        assert parsed == tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         archive.extractall(work / "source", filter="data")
     return work / "source" / prefix
 
@@ -131,7 +130,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="headless-spreadsheets-distribution-") as directory:
         work = Path(directory)
         artifacts = work / "artifacts"
-        run("uv", "build", "--no-sources", "--no-create-gitignore", "--out-dir", artifacts)
+        run("ev", "build", "--backend", "declared", "--dist", artifacts, ".")
         wheel = artifacts / f"{PACKAGE}-{version}-py3-none-any.whl"
         source = artifacts / f"{PACKAGE}-{version}.tar.gz"
         assert {item.name for item in artifacts.iterdir() if item.is_file()} == {wheel.name, source.name}
