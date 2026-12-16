@@ -1,4 +1,13 @@
-# Headless Spreadsheets
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/headless-spreadsheets/main/docs/assets/headless-spreadsheets-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>headless-spreadsheets</h1>
+      <a href="https://pypi.org/project/headless-spreadsheets/"><img src="https://img.shields.io/pypi/v/headless-spreadsheets" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/headless-spreadsheets/"><img src="https://img.shields.io/pypi/pyversions/headless-spreadsheets" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 Release candidate **0.1.1**: Stable tabular sources and registered Backpack sources with checked cell edits.
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
@@ -16,11 +25,13 @@ the base package never imports Backpack or opens storage.
 Keep typed values, formula text and cached results together, work with named
 records, and move data between Python, CSV, native JSON and table displays.
 
+## Quickstart
+
 ```sh
 pip install headless-spreadsheets
 ```
 
-## A table without a workbook
+### A table without a workbook
 
 ```python
 from headless_spreadsheets import Table
@@ -111,6 +122,8 @@ is tracked separately.
 - [Project and queue](https://github.com/orgs/wispsy/projects/16)
 
 ## Development
+
+Build both distributions with `uvx --from "evok==0.8.0" ev build --backend declared`.
 
 ```sh
 uv sync --locked
