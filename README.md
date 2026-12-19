@@ -3,8 +3,9 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/headless-spreadsheets/main/docs/assets/headless-spreadsheets-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>headless-spreadsheets</h1>
-      <a href="https://pypi.org/project/headless-spreadsheets/"><img src="https://img.shields.io/pypi/v/headless-spreadsheets" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/headless-spreadsheets/"><img src="https://img.shields.io/pypi/pyversions/headless-spreadsheets" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/headless-spreadsheets/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/headless-spreadsheets/"><img src="https://img.shields.io/pypi/v/headless-spreadsheets" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -12,13 +13,13 @@
 Release candidate **0.1.1**: Stable tabular sources and registered Backpack sources with checked cell edits.
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
 
-Read-only [tabular sources and detached snapshots](docs/sources.md) preserve
+Read-only [tabular sources and detached snapshots](https://github.com/wispsy/headless-spreadsheets/blob/main/docs/sources.md) preserve
 source-instance row/column identity and native cell metadata through queries.
 
 Spreadsheet-native tables for ordinary Python applications. Pure Python 3.14+,
 zero runtime dependencies, MIT licensed.
 
-An explicitly imported [Backpack source adapter](docs/backpack-source.md) adds
+An explicitly imported [Backpack source adapter](https://github.com/wispsy/headless-spreadsheets/blob/main/docs/backpack-source.md) adds
 checked scalar edits over caller-registered durable records. It is optional;
 the base package never imports Backpack or opens storage.
 
@@ -26,6 +27,9 @@ Keep typed values, formula text and cached results together, work with named
 records, and move data between Python, CSV, native JSON and table displays.
 
 ## Quickstart
+
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add headless-spreadsheets` followed by `ev install`.
 
 ```sh
 pip install headless-spreadsheets
